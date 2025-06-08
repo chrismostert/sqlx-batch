@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO \"keyed_test_table\" (elem_1,elem_2,\"renamed_elem_3\") SELECT * FROM UNNEST ($1::integer[],$2::text[],$3::bool[]) ON CONFLICT (\"renamed_elem_3\") DO UPDATE SET elem_1=excluded.elem_1,elem_2=excluded.elem_2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4Array",
+        "TextArray",
+        "BoolArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a97a58d09f3499d8365f450f4b0d96cac6b7a7f6a7e92865dbf8d0f66262c4c1"
+}
