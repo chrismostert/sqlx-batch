@@ -122,14 +122,19 @@ pub fn derive_batch_inserter_from(input: TokenStream) -> TokenStream {
                 content.push(',');
             }
             content.pop();
-            content.push_str(") DO UPDATE SET ");
+            content.push_str(") DO ");
 
-            for name in &psql_names {
-                if !keyed_names.contains(name) {
-                    content.push_str(&format!("{name}=excluded.{name},"));
+            if keyed_names.len() == psql_names.len() {
+                content.push_str("NOTHING");
+            } else {
+                content.push_str("UPDATE SET ");
+                for name in &psql_names {
+                    if !keyed_names.contains(name) {
+                        content.push_str(&format!("{name}=excluded.{name},"));
+                    }
                 }
+                content.pop();
             }
-            content.pop();
         }
 
         let cast_tokens = field_types.iter().map(|&ty| {
