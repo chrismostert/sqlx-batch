@@ -88,6 +88,12 @@ pub fn derive_batch_inserter_from(input: TokenStream) -> TokenStream {
                             | "Option < i64 >" => psql_types.push("integer[]"),
                             "NaiveDateTime" | "Option < NaiveDateTime >" => {
                                 psql_types.push("timestamp[]")
+                            },
+                            "NaiveDate" | "Option < NaiveDate >" => {
+                                psql_types.push("date[]")
+                            },
+                            "NaiveTime" | "Option < NaiveTime >" => {
+                                psql_types.push("time[]")
                             }
                             other => panic!("Type {other} can not be directly converted to a Postgres array type!"),
                         }
