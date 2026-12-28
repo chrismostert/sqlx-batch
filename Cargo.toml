@@ -15,4 +15,4 @@ syn = "2.0.87"
 proc-macro = true
 
 [dev-dependencies]
-sqlx = { version = "0.8.2", features = ["postgres", "runtime-tokio"] }
+sqlx = { version = "0.8.2", features = ["postgres", "runtime-tokio", "chrono", "uuid"] }

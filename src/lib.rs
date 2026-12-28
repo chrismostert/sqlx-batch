@@ -94,7 +94,8 @@ pub fn derive_batch_inserter_from(input: TokenStream) -> TokenStream {
                             },
                             "NaiveTime" | "Option < NaiveTime >" => {
                                 psql_types.push("time[]")
-                            }
+                            },
+                            "Uuid" | "Option < Uuid >" => psql_types.push("uuid[]"),
                             other => panic!("Type {other} can not be directly converted to a Postgres array type!"),
                         }
                     }
