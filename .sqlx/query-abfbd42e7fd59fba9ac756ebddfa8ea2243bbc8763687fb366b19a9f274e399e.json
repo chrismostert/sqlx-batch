@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO \"more_types_test_table\" (id,optional_id,date,optional_date,time,optional_time,datetime,optional_datetime) SELECT * FROM UNNEST ($1::uuid[],$2::uuid[],$3::date[],$4::date[],$5::time[],$6::time[],$7::timestamp[],$8::timestamp[]) ON CONFLICT (id) DO UPDATE SET optional_id=excluded.optional_id,date=excluded.date,optional_date=excluded.optional_date,time=excluded.time,optional_time=excluded.optional_time,datetime=excluded.datetime,optional_datetime=excluded.optional_datetime",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "UuidArray",
+        "DateArray",
+        "DateArray",
+        "TimeArray",
+        "TimeArray",
+        "TimestampArray",
+        "TimestampArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "abfbd42e7fd59fba9ac756ebddfa8ea2243bbc8763687fb366b19a9f274e399e"
+}

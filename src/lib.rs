@@ -82,13 +82,21 @@ pub fn derive_batch_inserter_from(input: TokenStream) -> TokenStream {
                                 psql_types.push("text[]");
                             }
                             "bool" | "Option < bool >" => psql_types.push("bool[]"),
-                            "f8" | "f16" | "f32" | "f64" | "Option < f8 >" | "Option < f16 >"
-                            | "Option < f32 >" | "Option < f64 >" => psql_types.push("float[]"),
-                            "i16" | "i32" | "i64" | "Option < i16 >" | "Option < i32 >"
-                            | "Option < i64 >" => psql_types.push("integer[]"),
+                            "f32" | "Option < f32 >" => psql_types.push("real[]"),
+                            "f64" | "Option < f64 >" => psql_types.push("float[]"),
+                            "i16" | "Option < i16 >" => psql_types.push("smallint[]"),
+                            "i32" | "Option < i32 >" => psql_types.push("integer[]"),
+                            "i64" | "Option < i64 >" => psql_types.push("bigint[]"),
                             "NaiveDateTime" | "Option < NaiveDateTime >" => {
                                 psql_types.push("timestamp[]")
-                            }
+                            },
+                            "NaiveDate" | "Option < NaiveDate >" => {
+                                psql_types.push("date[]")
+                            },
+                            "NaiveTime" | "Option < NaiveTime >" => {
+                                psql_types.push("time[]")
+                            },
+                            "Uuid" | "Option < Uuid >" => psql_types.push("uuid[]"),
                             other => panic!("Type {other} can not be directly converted to a Postgres array type!"),
                         }
                     }

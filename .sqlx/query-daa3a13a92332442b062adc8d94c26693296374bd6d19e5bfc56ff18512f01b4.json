@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO \"numeric_types_test_table\" (small,optional_small,int,optional_int,big,optional_big,single,optional_single,double,optional_double) SELECT * FROM UNNEST ($1::smallint[],$2::smallint[],$3::integer[],$4::integer[],$5::bigint[],$6::bigint[],$7::real[],$8::real[],$9::float[],$10::float[])",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int2Array",
+        "Int2Array",
+        "Int4Array",
+        "Int4Array",
+        "Int8Array",
+        "Int8Array",
+        "Float4Array",
+        "Float4Array",
+        "Float8Array",
+        "Float8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "daa3a13a92332442b062adc8d94c26693296374bd6d19e5bfc56ff18512f01b4"
+}
